@@ -10,6 +10,9 @@ COPY package*.json ./
 # Install dependencies
 RUN npm install
 
+# Install docker-compose
+RUN apk add --no-cache docker-compose
+
 # Copy the rest of the application code
 COPY . .
 
@@ -24,7 +27,7 @@ EXPOSE 4000
 CMD ["npm", "run", "start"]
 
 
-# ----------------------------------------
+// ...existing code...
 # FROM node:16
 
 # WORKDIR /app

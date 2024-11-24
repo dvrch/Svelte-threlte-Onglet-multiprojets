@@ -25,6 +25,13 @@ services:
 
 # docker-compose build
 
+# Construisez l'application:
+# npm run build
+# # Démarrez l'application :
+# npm run start
+# # Si vous utilisez Docker, démarrez les services Docker :
+# docker-compose up --build
+
 # __________
 # version: '3.8'
 
