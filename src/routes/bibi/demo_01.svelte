@@ -11,7 +11,7 @@
         window.ih = innerHeight
       };
     </script>
-    <script src="/src/routes/bibi/demo_01.js" type="module"></script>
+    <script src="/src/routes/bibi/demo_01.ts" type="module"></script>
   </head>
   <body><canvas id="canvas"></canvas></body>
   <style>* { margin: 0;padding: 0; overflow: hidden;}</style>
