@@ -45,12 +45,12 @@
 			<li aria-current={$page.url.pathname === '/films' ? 'page' : undefined}>
 				<a href="/films">films</a>
 			</li>
-			<!-- <li aria-current={$page.url.pathname === '/app/' ? 'page' : undefined}> -->
-				<!-- <a href="/app/">App</a> -->
-			<!-- </li> -->
-			<!-- <li aria-current={$page.url.pathname === '/mdwd/' ? 'page' : undefined}>
+			<li aria-current={$page.url.pathname === '/app/' ? 'page' : undefined}> 
+				<a href="/app/">App</a> 
+			</li> 
+			<li aria-current={$page.url.pathname === '/mdwd/' ? 'page' : undefined}>
 				<a href="/mdwd/">mdwd</a>
-			</li> -->
+			</li> 
 			<li aria-current={$page.url.pathname === '/bibi/' ? 'page' : undefined}>
 				<a href="/bibi/">Bibi</a>
 			</li>

@@ -1,5 +1,4 @@
 version: "3.8"
-
 services:
   svelte-app:
     build: .
@@ -10,53 +9,22 @@ services:
       - /usr/src/app/node_modules
     environment:
       NODE_ENV: development
-# ----------/mnt/c/Users/dvrch/Desktop/CV 2024/BLABLABLA/Svelte+threlte_Onglet multiprojets/
-# __________
-
-# sudo apt update
-# sudo apt install npm
-
-# # https://medevel.com/deploying-a-svelte-app-with-docker-and-docker-compose/
-
-# # Exécutez le conteneur :
-
 # docker-compose up
 # # Générez l’image Docker :
 
-# docker-compose build
+# nnversion: "3.8"
+services:
+  svelte-app:
+    build: .
+    ports:
+      - "4000:4000"
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+    environment:
+      NODE_ENV: development
+# docker-compose up
+# # Générez l’image Docker :
 
-# Construisez l'application:
-# npm run build
-# # Démarrez l'application :
-# npm run start
-# # Si vous utilisez Docker, démarrez les services Docker :
-# docker-compose up --build
+# nnpm build up --down
 
-# __________
-# version: '3.8'
-
-# services:
-#   svelte-app:
-#     build: .
-#     ports:
-#       - "3000:3000"
-#     volumes:
-#       # Montage du code source avec un chemin absolu WSL
-#       - type: bind
-#         source: ${PWD}
-#         target: /app
-#       # Volume nommé pour node_modules
-#       - svelte-app-node-modules:/app/node_modules
-#     environment:
-#       # Permet le hot-reload
-#       - WATCHPACK_POLLING=true
-#       - CHOKIDAR_USEPOLLING=true
-#     command: npm run dev -- --host 0.0.0.0
-#     # Assure que le conteneur continue à fonctionner même en cas d'erreur
-#     restart: unless-stopped
-#     # Utilise l'utilisateur actuel pour éviter les problèmes de permissions
-#     user: "${UID}:${GID}"
-
-# volumes:
-#   svelte-app-node-modules:
-#     driver: local

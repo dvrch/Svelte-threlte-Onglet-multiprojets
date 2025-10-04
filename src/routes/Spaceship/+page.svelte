@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Bloom from './bloom.svelte';
  	import { Canvas } from '@threlte/core'
-  	import Scene from '../Spaceship/Scene.svelte'
+  	import Scene from './Scene.svelte'
 
 	
 	let canvas: HTMLCanvasElement ;
