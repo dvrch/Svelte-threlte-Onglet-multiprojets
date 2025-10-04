@@ -1,19 +1,20 @@
 <script lang="ts">
 	import { T } from '@threlte/core';
 	import { useGltf } from '@threlte/extras';
-	import { onMount } from 'svelte';
 
-	let earth: any | undefined;
+	// Charger le modèle GLTF.
+	// Le hook useGltf est appelé au niveau supérieur du script.
+	// Le chemin '/models/scene.gltf' pointe vers le dossier 'static/models/scene.gltf'.
+	const gltf = useGltf('/models/scene.gltf');
 
-	// Charger le modèle GLTF lors de l'initialisation
-	onMount(async () => {
-		earth = await useGltf('src/routes/planet/scene.gltf'); // Appel de useGltf ici
-	});
 </script>
 
-<!-- afficher mon earth dans la scene -->
-{#if earth}
-	<T.Group>
-		<T.Mesh />
-	</T.Group>
+<!--
+  Le résultat de useGltf est un "store" Svelte.
+  On peut y accéder directement dans le template avec la syntaxe `$gltf`.
+  Threlte attend que le store soit résolu avant de tenter le rendu.
+  La propriété `scene` de l'objet GLTF est ce que nous voulons afficher.
+-->
+{#if $gltf}
+	<T is={$gltf.scene} />
 {/if}
