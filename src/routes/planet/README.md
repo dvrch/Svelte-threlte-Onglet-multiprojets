@@ -26,6 +26,26 @@ Voici les fichiers clés pour cette route et leur rôle :
     -   **Rôle** : C'est le layout principal qui s'applique à toutes les pages, y compris `/planet`.
     -   **Contenu** : Il contient les éléments communs de l'interface comme l'en-tête (`<Header />`) et le pied de page. Le contenu de la page actuelle (ici, `+page.svelte`) est inséré via la balise `<slot />`.
 
+## Arborescence des Fichiers Pertinents
+
+Voici l'arborescence des fichiers et dossiers importants pour le fonctionnement de cette route, montrant leur emplacement exact dans le projet.
+
+```
+/
+|-- static/
+|   |-- models/
+|       |-- scene.gltf      <-- Le modèle 3D
+|
+|-- src/
+    |-- routes/
+        |-- +layout.svelte      <-- Le layout global
+        |
+        |-- planet/             <-- Le dossier de la route
+            |-- +page.svelte    <-- La page Svelte
+            |-- Earth.svelte    <-- Le composant 3D
+            |-- README.md       <-- Ce fichier de documentation
+```
+
 ## Flux de Rendu
 
 1.  L'utilisateur accède à l'URL `/planet`.
