@@ -37,4 +37,84 @@ Voici les fichiers clés pour cette route et leur rôle :
 
 ---
 
+## Illustration Visuelle du Flux de Données
+
+Voici une représentation visuelle de la manière dont les fichiers interagissent lorsqu'un utilisateur visite la page `/planet`.
+
+```
+[Navigateur Web]
+      |
+      | 1. Requête pour l'URL "/planet"
+      v
++----------------------------------+
+| SvelteKit Server                 |
+|----------------------------------|
+|                                  |
+|  2. Trouve la route correspondante |
+|     `src/routes/planet/`         |
+|                                  |
++----------------------------------+
+      |
+      | 3. Applique le layout général
+      v
++----------------------------------+         +------------------------------------+
+| `src/routes/+layout.svelte`      |         | Fichiers servis statiquement       |
+|----------------------------------|         |------------------------------------|
+| <Header />                       |         | `static/`                          |
+| <slot>  <--------------------┐   |         |   `models/`                        |
+| <footer>                       |   |         |     `scene.gltf` <---------------┐ |
++----------------------------------+   |         +------------------------------------+ |
+      ^                            |                                          |
+      |                            |                                          |
++----------------------------------+   | 4. Injecte la page dans le slot          |
+| `src/routes/planet/+page.svelte` |   |                                          |
+|----------------------------------| --┘                                          |
+| <Canvas>                         |                                          |
+|   <Earth />  ------------------┐ |                                          |
+| </Canvas>                        | | 5. Monte le composant Earth              |
++----------------------------------+ |                                          |
+      ^                            |                                          |
+      |                            |                                          |
++----------------------------------+ |                                          |
+| `src/routes/planet/Earth.svelte` | |                                          |
+|----------------------------------| <-┘                                          |
+| `useGltf('/models/scene.gltf')`  | -----------------------------------------+ |
+|           |                      |         6. Le client demande le modèle 3D    |
+|           |                      |                                          |
+|           v                      |                                          |
++----------------------------------+                                          |
+      |                                                                          |
+      | 7. Le modèle est chargé dans la scène 3D                                 |
+      v                                                                          |
+[Affichage dans le Navigateur]                                                     |
+```
+
+---
+
+## Structure et Hiérarchie (Mermaid)
+
+Ce diagramme Mermaid montre la hiérarchie des dossiers et les relations entre les fichiers clés de la route `/planet`.
+
+```mermaid
+graph TD
+    subgraph "Structure des Dossiers"
+        A["src/routes"] --> C["planet/"];
+        A --> B["+layout.svelte"];
+        C --> D["+page.svelte"];
+        C --> E["Earth.svelte"];
+        C --> F["README.md"];
+        
+        G["static/"] --> H["models/"];
+        H --> I["scene.gltf"];
+    end
+
+    subgraph "Relations entre Composants"
+        D -- Utilise --> E;
+        E -- Charge --> I;
+        B -- Appliqué à --> D;
+    end
+
+    style F fill:#cde4ff,stroke:#333,stroke-width:2px
+```
+
 Cette structure permet de garder le code modulaire et facile à maintenir. Le composant `Earth.svelte` est réutilisable, et la page `+page.svelte` se contente d'orchestrer l'affichage.
