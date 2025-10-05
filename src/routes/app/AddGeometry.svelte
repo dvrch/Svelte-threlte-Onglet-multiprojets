@@ -1,6 +1,12 @@
 <script lang="ts">
   import { onMount, createEventDispatcher } from 'svelte';
-    import { Sphere } from 'three';
+  import { Sphere } from 'three';
+
+  export let selectedGeometry: any = null;
+
+  $: if (selectedGeometry && selectedGeometry.id !== selectedGeometryId) {
+    loadGeometryDetails(selectedGeometry.id);
+  }
 
   const getRandomValue = (min: number, max: number) => Number(Math.random() * (max - min) + min).toFixed(2);
 

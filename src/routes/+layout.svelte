@@ -1,4 +1,5 @@
 <script>
+	import { page } from '$app/stores';
 	import Header from './Header.svelte';
 	import '../app.css';
 	export let data;
@@ -8,7 +9,9 @@
 	<Header />
 
 	<main>
-		<slot />
+		{#key $page.url.pathname}
+			<slot />
+		{/key}
 	</main>
 
 	<footer>

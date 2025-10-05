@@ -11,6 +11,13 @@
 	import { useRender, useThrelte } from '@threlte/core'
 	import * as THREE from 'three'; // Ajout de l'importation de THREE
 
+	export let intensity = 0.8;
+	export let luminanceThreshold = 0;
+	export let height = 512;
+	export let width = 512;
+	export let luminanceSmoothing = 0;
+	export let mipmapBlur = true;
+
 	const { scene, renderer, camera } = useThrelte()
 	const composer = new EffectComposer(renderer)
 
@@ -21,12 +28,12 @@
 			new EffectPass(
 				camera,
 				new BloomEffect({
-					intensity: 0.8,
-					luminanceThreshold: 0,
-					height: 512,
-					width: 512,
-					luminanceSmoothing: 0,
-					mipmapBlur: true,
+					intensity,
+					luminanceThreshold,
+					height,
+					width,
+					luminanceSmoothing,
+					mipmapBlur,
 					kernelSize: KernelSize.MEDIUM,
 				})
 			)

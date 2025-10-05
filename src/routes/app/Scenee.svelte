@@ -13,7 +13,7 @@
   import AddGeometry from './AddGeometry.svelte'; // Importation du composant
   
   import Tissus from '../bibi/tissus-simulat.svelte';
-  import Bibanime from '../bibi/+page.svelte';
+  import Bibanime from '../bibi/bibanime.svelte';
   import Vague from '../vague/+page.svelte';
   import Spaceship from '../Spaceship/+page.svelte';
   import Desk from '../desksc/+page.svelte';
