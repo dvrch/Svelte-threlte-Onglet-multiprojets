@@ -1,4 +1,7 @@
 <script lang="ts">
+  export let data;
+  export let params = {};
+
   import { Canvas } from '@threlte/core'
   import Scene from './Markdown.svelte'
   import AddGeometry from './word.svelte'

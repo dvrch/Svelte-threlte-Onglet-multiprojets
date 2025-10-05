@@ -1,5 +1,6 @@
 <script>
 	export let data;
+	export let params = {};
 	import Counter from './Counter.svelte';
 	import Spaceship from './Spaceship/+page.svelte';
 	import Vague from './vague/+page.svelte';
