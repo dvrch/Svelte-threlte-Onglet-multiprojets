@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { T } from '@threlte/core';
-  import { useGltf, useTask } from '@threlte/extras';
+  import { T, useFrame } from '@threlte/core';
+  import { useGltf } from '@threlte/extras';
   import * as THREE from 'three';
 
   export let position: [number, number, number] = [0, 0, 0];
@@ -12,7 +12,7 @@
 
   // Animate the model using useTask
   let mixer: THREE.AnimationMixer | undefined;
-  useTask((delta) => {
+  useFrame((_, delta) => {
     if (!mixer) return;
     mixer.update(delta);
   });

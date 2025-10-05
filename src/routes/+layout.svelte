@@ -3,6 +3,7 @@
 	import Header from './Header.svelte';
 	import '../app.css';
 	export let data;
+	export let params = {};
 </script>
 
 <div class="app">

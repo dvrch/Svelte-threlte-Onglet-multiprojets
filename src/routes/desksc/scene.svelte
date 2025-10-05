@@ -11,7 +11,7 @@
 		const modelNames = [
 			'/assets/ghost', 
 			'/assets/Desk-bati',
-			'../bibi/tissus-simulat.svelte'
+			'/public/cloth_sim'
 		];
 	
 

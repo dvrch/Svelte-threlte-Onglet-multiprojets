@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { T } from '@threlte/core';
-  import { useGltf, useTask } from '@threlte/extras';
+  import { T, useFrame } from '@threlte/core';
+  import { useGltf } from '@threlte/extras';
   import * as THREE from 'three';
 
   export let position: [number, number, number] = [0, 0, 0];
@@ -22,7 +22,7 @@
   }
 
   // Update the mixer on each frame
-  useTask((delta) => {
+  useFrame((_, delta) => {
     mixer?.update(delta);
   });
 
