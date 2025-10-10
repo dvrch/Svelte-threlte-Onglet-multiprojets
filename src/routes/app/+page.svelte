@@ -17,7 +17,7 @@
   }
 </script>
 
-<Tabs on:tabChange={handleTabChange} />
+<Tabs on:tabChange={handleTcabChange} />
 
 {#if activeTab === 'scene'}
 <div class="app-container" style="overflow: hidden; width: 92vw; height: 92vh; margin: 4vw 4vh;">

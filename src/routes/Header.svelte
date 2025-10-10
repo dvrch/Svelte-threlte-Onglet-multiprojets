@@ -57,9 +57,11 @@
 			<li aria-current={$page.url.pathname === '/planet/' ? 'page' : undefined}>
 				<a href="/planet/">Planet</a>
 			</li>
+			<!--
 			<li aria-current={$page.url.pathname === '/fkisios-main/' ? 'page' : undefined}>
 				<a href="/fkisios-main/">GameZ</a>
 			</li>
+			-->
 		</ul>
 
 		<svg viewBox="0 0 2 3" aria-hidden="true">
