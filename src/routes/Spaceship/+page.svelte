@@ -1,9 +1,7 @@
 <script lang="ts">
-	export let position = [0, 0, 0];
-	export let rotation = [0, 0, 0];
-	export let scale = 1;
-
-	import Bloom from './bloom.svelte';
+  export const position = [0, 0, 0];
+  export const rotation = [0, 0, 0];
+  export const scale = 1;	import Bloom from './bloom.svelte';
  	import { Canvas } from '@threlte/core'
   	import Scene from './Scene.svelte'
 
